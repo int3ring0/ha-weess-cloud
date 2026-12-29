@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WEESS Cloud",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "history_start_year": "Import history from year"
+        },
+        "description": "The station is detected automatically after login."
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate WEESS Cloud",
+        "description": "Enter the current WEESS Cloud password for {email}.",
+        "data": {
+          "password": "Password"
+        }
+      },
+      "station": {
+        "title": "Choose station",
+        "data": {
+          "station_id": "Station"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach WEESS Cloud or read the station.",
+      "invalid_auth": "Email or password was rejected.",
+      "unknown": "Unexpected error.",
+      "no_stations": "No station was found for this account."
+    },
+    "abort": {
+      "already_configured": "This station is already configured.",
+      "reauth_successful": "Re-authentication was successful.",
+      "invalid_auth": "Email or password was rejected.",
+      "cannot_connect": "Could not reach WEESS Cloud or read the station.",
+      "unknown": "Unexpected error."
+    }
+  }
+}

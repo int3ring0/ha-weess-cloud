@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.env
+*.har
+captures/
+
+# lokal, nie veröffentlichen
+.claude/
+reversing/
+*.apk
+.env

@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WEESS Cloud",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort",
+          "history_start_year": "Historie importieren ab Jahr"
+        },
+        "description": "Die Anlage wird nach der Anmeldung automatisch ermittelt."
+      },
+      "reauth_confirm": {
+        "title": "WEESS Cloud erneut anmelden",
+        "description": "Gib das aktuelle WEESS-Cloud-Passwort für {email} ein.",
+        "data": {
+          "password": "Passwort"
+        }
+      },
+      "station": {
+        "title": "Anlage wählen",
+        "data": {
+          "station_id": "Anlage"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "WEESS Cloud nicht erreichbar oder Anlage nicht lesbar.",
+      "invalid_auth": "E-Mail oder Passwort wurde abgelehnt.",
+      "unknown": "Unerwarteter Fehler.",
+      "no_stations": "Für dieses Konto wurde keine Anlage gefunden."
+    },
+    "abort": {
+      "already_configured": "Diese Anlage ist bereits eingerichtet.",
+      "reauth_successful": "Erneute Anmeldung erfolgreich.",
+      "invalid_auth": "E-Mail oder Passwort wurde abgelehnt.",
+      "cannot_connect": "WEESS Cloud nicht erreichbar oder Anlage nicht lesbar.",
+      "unknown": "Unerwarteter Fehler."
+    }
+  }
+}

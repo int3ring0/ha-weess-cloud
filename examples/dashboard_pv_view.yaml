@@ -1,0 +1,169 @@
+# Example dashboard view for the WEESS Cloud integration (sections layout,
+# built-in cards only).
+#
+# Use: open a dashboard → edit (pencil) → "+" (add view) → ⋮ "Edit in YAML",
+# replace the content with this file and save.
+#
+# Before pasting, replace the placeholders with your own IDs:
+#   weess_station_1234        → the prefix of your sensor entity IDs, e.g.
+#                               "weess_station_42" or "basement_weess_station_42"
+#                               if the device was assigned to an area
+#   weess_cloud:station_1234_ → your station ID in the imported statistics
+# Settings → Devices & services → WEESS Cloud shows both.
+title: PV
+path: pv
+icon: mdi:solar-power-variant
+type: sections
+max_columns: 4
+sections:
+  - type: grid
+    cards:
+      - type: heading
+        heading: Jetzt
+        icon: mdi:flash
+      - type: tile
+        entity: sensor.weess_station_1234_pv_leistung
+        name: PV
+        color: amber
+      - type: tile
+        entity: sensor.weess_station_1234_verbrauchsleistung
+        name: Verbrauch
+        color: blue
+      - type: tile
+        entity: sensor.weess_station_1234_netzbezugsleistung
+        name: Netzbezug
+        color: red
+      - type: tile
+        entity: sensor.weess_station_1234_netzeinspeiseleistung
+        name: Einspeisung
+        color: green
+      - type: tile
+        entity: sensor.weess_station_1234_batterieladeleistung
+        name: Batterie lädt
+        color: teal
+      - type: tile
+        entity: sensor.weess_station_1234_batterieentladeleistung
+        name: Batterie entlädt
+        color: purple
+      - type: gauge
+        entity: sensor.weess_station_1234_batterieladestand
+        name: Batterieladestand
+        min: 0
+        max: 100
+        needle: true
+        severity:
+          red: 0
+          yellow: 20
+          green: 50
+        grid_options:
+          columns: 12
+          rows: 3
+  - type: grid
+    cards:
+      - type: heading
+        heading: Heute
+        icon: mdi:calendar-today
+      - type: tile
+        entity: sensor.weess_station_1234_pv_erzeugung_heute
+        name: PV-Erzeugung
+        color: amber
+      - type: tile
+        entity: sensor.weess_station_1234_stromverbrauch_heute
+        name: Verbrauch
+        color: blue
+      - type: tile
+        entity: sensor.weess_station_1234_netzbezug_heute
+        name: Netzbezug
+        color: red
+      - type: tile
+        entity: sensor.weess_station_1234_netzeinspeisung_heute
+        name: Einspeisung
+        color: green
+      - type: tile
+        entity: sensor.weess_station_1234_eigenverbrauch_heute
+        name: Eigenverbrauch
+        color: orange
+      - type: tile
+        entity: sensor.weess_station_1234_eigenversorgung_heute
+        name: Eigenversorgung
+        color: light-green
+      - type: tile
+        entity: sensor.weess_station_1234_batterieladung_heute
+        name: Batterieladung
+        color: teal
+  - type: grid
+    column_span: 2
+    cards:
+      - type: heading
+        heading: Verlauf (24 h)
+        icon: mdi:chart-line
+      - type: history-graph
+        title: Leistung
+        hours_to_show: 24
+        entities:
+          - entity: sensor.weess_station_1234_pv_leistung
+            name: PV
+          - entity: sensor.weess_station_1234_verbrauchsleistung
+            name: Verbrauch
+          - entity: sensor.weess_station_1234_netzbezugsleistung
+            name: Netzbezug
+          - entity: sensor.weess_station_1234_netzeinspeiseleistung
+            name: Einspeisung
+          - entity: sensor.weess_station_1234_batterieladeleistung
+            name: Batterie lädt
+          - entity: sensor.weess_station_1234_batterieentladeleistung
+            name: Batterie entlädt
+        grid_options:
+          columns: full
+      - type: history-graph
+        title: Batterieladestand
+        hours_to_show: 24
+        entities:
+          - entity: sensor.weess_station_1234_batterieladestand
+            name: SoC
+        grid_options:
+          columns: full
+  - type: grid
+    column_span: 2
+    cards:
+      - type: heading
+        heading: Statistik
+        icon: mdi:chart-bar
+      - type: statistics-graph
+        title: Tageswerte (30 Tage)
+        period: day
+        days_to_show: 30
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - entity: weess_cloud:station_1234_epvtotal
+            name: PV-Erzeugung
+          - entity: weess_cloud:station_1234_eloadtotal
+            name: Verbrauch
+          - entity: weess_cloud:station_1234_egridouttotal
+            name: Netzbezug
+          - entity: weess_cloud:station_1234_egridintotal
+            name: Einspeisung
+          - entity: weess_cloud:station_1234_echgtotal
+            name: Batterieladung
+        grid_options:
+          columns: full
+      - type: statistics-graph
+        title: Monatswerte (12 Monate)
+        period: month
+        days_to_show: 365
+        chart_type: bar
+        stat_types:
+          - change
+        entities:
+          - entity: weess_cloud:station_1234_epvtotal
+            name: PV-Erzeugung
+          - entity: weess_cloud:station_1234_eloadtotal
+            name: Verbrauch
+          - entity: weess_cloud:station_1234_egridouttotal
+            name: Netzbezug
+          - entity: weess_cloud:station_1234_egridintotal
+            name: Einspeisung
+        grid_options:
+          columns: full
