@@ -24,11 +24,14 @@ affiliated with or supported by WEESS. The API is undocumented and may change.
 
 ## Installation
 
-### HACS (custom repository)
+### HACS
 
-1. HACS → ⋮ → **Custom repositories** → add this repository's URL, category
-   **Integration**.
-2. Install **WEESS Cloud** and restart Home Assistant.
+1. Open HACS in Home Assistant and search for **WEESS Cloud**.
+2. Download it and restart Home Assistant.
+
+If the search does not find it yet, update the HACS data or add
+`https://github.com/int3ring0/ha-weess-cloud` under HACS → ⋮ →
+**Custom repositories**, category **Integration**.
 
 ### Manual
 
